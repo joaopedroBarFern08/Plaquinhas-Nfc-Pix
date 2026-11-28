@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Plaquinha indisponível · Placa Studio{% endblock %}
+{% block content %}
+<section class="unavailable-wrap"><div class="unavailable-card"><span class="unavailable-icon">—</span><p class="eyebrow">PLACA STUDIO</p><h1>Essa plaquinha está<br>indisponível agora.</h1><p class="unavailable-message">{{ mensagem }}</p>{% if codigo %}<span class="unavailable-code">CÓDIGO · {{ codigo }}</span>{% endif %}<span class="unavailable-rule"></span><p class="unavailable-help">Se você acredita que isso é um engano, fale com o estabelecimento.</p></div><p class="public-caption">Conexões simples para negócios de verdade.</p></section>
+{% endblock %}

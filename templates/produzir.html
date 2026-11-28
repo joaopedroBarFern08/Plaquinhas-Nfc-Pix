@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Nova produção · Placa Studio{% endblock %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">OFICINA DE PLAQUINHAS</p><h1>Nova produção</h1><p class="heading-note">Escolha um modelo e prepare uma nova leva para impressão.</p></div><a class="text-link" href="{{ url_for('dashboard') }}">← Voltar ao painel</a></section>
+
+<div class="production-layout">
+    <section class="form-card production-card">
+        <div class="card-heading"><span class="step-number">01</span><div><h2>Configure sua leva</h2><p>Os códigos são criados automaticamente.</p></div></div>
+        <form method="POST" class="form-stack">
+            <div class="field"><label for="tipo">Modelo da plaquinha</label><select id="tipo" name="tipo" required>{% for tipo, config in artes.items() %}<option value="{{ tipo }}">{{ config.nome }}</option>{% endfor %}</select><span class="field-hint">Você poderá ativar cada peça depois da produção.</span></div>
+            <div class="field"><label for="quantidade">Quantidade</label><div class="quantity-wrap"><input id="quantidade" type="number" name="quantidade" value="10" min="1" max="100" required><span>peças <small>máximo 100 por leva</small></span></div></div>
+            <button type="submit" class="button button-primary button-wide"><span>Gerar plaquinhas</span><span>→</span></button>
+        </form>
+    </section>
+    <aside class="production-aside">
+        <div class="tip-card"><span class="tip-icon">✦</span><p class="eyebrow">COMO FUNCIONA</p><h3>Um código. Muitas possibilidades.</h3><p>Cada plaquinha recebe um QR Code único. Depois, você escolhe para onde ele leva ao ativá-la.</p><div class="tip-line"><span>01</span> Gere os códigos</div><div class="tip-line"><span>02</span> Imprima as artes</div><div class="tip-line"><span>03</span> Ative para seu cliente</div></div>
+    </aside>
+</div>
+
+{% if ultima_producao %}
+<section class="last-batch"><div class="batch-success"><span>✓</span></div><div class="batch-info"><p class="eyebrow">PRODUÇÃO CONCLUÍDA</p><h2>{{ ultima_producao|length }} plaquinhas prontas</h2><p>Seu arquivo de impressão está preparado para baixar.</p></div><a class="button button-dark" href="{{ url_for('baixar_lote') }}">Baixar artes <span>↓</span></a></section>
+{% endif %}
+{% endblock %}

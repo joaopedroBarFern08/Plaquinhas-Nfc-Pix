@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Ativar plaquinha · Placa Studio{% endblock %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">COLOCAR EM FUNCIONAMENTO</p><h1>Ativar plaquinha</h1><p class="heading-note">Adicione os dados do negócio que vai receber esta peça.</p></div><a class="text-link" href="{{ url_for('dashboard') }}">← Voltar ao painel</a></section>
+<div class="activation-layout">
+    <section class="form-card activation-card">
+        <div class="activation-model"><span class="stock-symbol {% if 'pix' in qr.tipo %}symbol-mint{% elif 'instagram' in qr.tipo %}symbol-rose{% elif 'whatsapp' in qr.tipo %}symbol-green{% else %}symbol-blue{% endif %}">{% if 'pix' in qr.tipo %}P{% elif 'instagram' in qr.tipo %}I{% elif 'whatsapp' in qr.tipo %}W{% else %}G{% endif %}</span><div><span class="model-name">{{ arte.nome }}</span><span class="model-code">CÓDIGO · {{ qr.codigo }}</span></div><span class="status-pill status-available"><i></i>Disponível</span></div>
+        <form method="POST" class="form-stack">
+            <div class="field"><label for="cliente">Nome do estabelecimento</label><input id="cliente" name="cliente" placeholder="Ex.: Jota's Barber" required autofocus></div>
+            {% if qr.tipo in ["pix_claro", "pix_escuro"] %}
+            <div class="form-divider"><span>Dados para recebimento</span></div>
+            <div class="field"><label for="tipo_chave_pix">Tipo de chave Pix</label><select id="tipo_chave_pix" name="tipo_chave_pix" required><option value="" disabled selected>Selecione o tipo da chave</option><option value="cpf">CPF</option><option value="cnpj">CNPJ</option><option value="telefone">Celular</option><option value="email">E-mail</option><option value="aleatoria">Chave aleatória</option></select></div>
+            <div class="field"><label for="chave_pix">Chave Pix</label><input id="chave_pix" name="chave_pix" type="text" placeholder="Digite a chave Pix" required></div>
+            <div class="form-two-columns"><div class="field"><label for="nome_pix">Nome do recebedor</label><input id="nome_pix" name="nome_pix" maxlength="25" placeholder="Ex.: JOAO PEDRO" required></div><div class="field"><label for="cidade_pix">Cidade</label><input id="cidade_pix" name="cidade_pix" maxlength="15" placeholder="Ex.: CURVELO" required></div></div>
+            <p class="form-note">O valor será informado por quem fizer o pagamento.</p>
+            {% else %}
+            <div class="form-divider"><span>Destino da leitura</span></div>
+            <div class="field"><label for="destino">Link para abrir</label><input id="destino" name="destino" type="url" placeholder="https://exemplo.com/seu-perfil" required><span class="field-hint">Use o endereço completo, incluindo https://</span></div>
+            {% endif %}
+            <button type="submit" class="button button-primary button-wide">Ativar plaquinha <span>→</span></button>
+        </form>
+    </section>
+    <aside class="activation-aside"><span class="aside-orbit orbit-one"></span><span class="aside-orbit orbit-two"></span><div class="activation-illustration"><div class="mini-plate"><span class="mini-mark">P</span><span class="mini-qr"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><span class="sparkle sparkle-one">✦</span><span class="sparkle sparkle-two">✧</span></div><p class="eyebrow">SIMPLES ASSIM</p><h3>Pronta para conectar.</h3><p>Depois de ativada, a leitura já direciona para as informações que você cadastrou.</p></aside>
+</div>
+{% endblock %}

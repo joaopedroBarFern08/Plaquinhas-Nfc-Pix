@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Entrar · Placa Studio{% endblock %}
+{% block content %}
+<section class="login-layout">
+    <div class="login-copy"><p class="eyebrow">BEM-VINDO DE VOLTA</p><h1>Conexões que<br><span>começam aqui.</span></h1><p>Entre no seu espaço para organizar, ativar e acompanhar suas plaquinhas.</p><div class="login-decoration"><div class="decoration-card decoration-card-back"></div><div class="decoration-card decoration-card-front"><span class="mini-mark">P</span><span class="mini-qr"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><span class="decoration-spark">✦</span></div></div>
+    <div class="form-card login-card"><span class="login-icon">↗</span><h2>Acesse sua conta</h2><p class="login-hint">Use suas credenciais de administrador.</p><form method="POST" class="form-stack"><div class="field"><label for="usuario">Usuário</label><input id="usuario" name="usuario" autocomplete="username" placeholder="Seu usuário" required autofocus></div><div class="field"><label for="senha">Senha</label><input id="senha" type="password" name="senha" autocomplete="current-password" placeholder="Sua senha" required></div><button class="button button-primary button-wide" type="submit">Entrar no painel <span>→</span></button></form><p class="login-footnote">Acesso restrito à equipe administrativa.</p></div>
+</section>
+{% endblock %}

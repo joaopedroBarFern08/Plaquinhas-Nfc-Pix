@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f2">
+    <title>{% block title %}Placa Studio{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('dashboard') if session.get('admin') else url_for('login') }}" aria-label="Placa Studio, início">
+            <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="brand-name">placa<span>studio</span></span>
+        </a>
+        {% if session.get("admin") %}
+        <nav class="main-nav" aria-label="Navegação principal">
+            <a class="{% if request.endpoint == 'dashboard' %}current{% endif %}" href="{{ url_for('dashboard') }}">Visão geral</a>
+            <a class="{% if request.endpoint == 'produzir' %}current{% endif %}" href="{{ url_for('produzir') }}">Produção</a>
+        </nav>
+        <div class="header-account">
+            <span class="account-avatar">A</span>
+            <span class="account-label">Administrador</span>
+            <a class="logout-link" href="{{ url_for('logout') }}">Sair</a>
+        </div>
+        {% endif %}
+    </header>
+
+    <main class="page-wrap">
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+            {% if mensagens %}<div class="flash-stack" role="status">
+                {% for categoria, mensagem in mensagens %}<div class="flash flash-{{ categoria }}">{{ mensagem }}</div>{% endfor %}
+            </div>{% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer"><span>Placa Studio</span><span>QR codes que levam mais longe.</span></footer>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

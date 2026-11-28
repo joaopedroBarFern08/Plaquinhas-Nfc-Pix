@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Visão geral · Placa Studio{% endblock %}
+{% block content %}
+<section class="page-heading dashboard-heading">
+    <div><p class="eyebrow">SEU NEGÓCIO, EM UM SÓ LUGAR</p><h1>Visão geral</h1><p class="heading-note">Acompanhe suas plaquinhas e mantenha tudo funcionando.</p></div>
+    <a class="button button-primary" href="{{ url_for('produzir') }}"><span class="button-icon">＋</span> Nova produção</a>
+</section>
+
+<section class="metric-grid" aria-label="Resumo da operação">
+    <article class="metric-card"><span class="metric-icon metric-green">↗</span><span class="metric-label">Peças ativas</span><strong>{{ total_ativos }}</strong><span class="metric-caption">em uso pelos clientes</span></article>
+    <article class="metric-card"><span class="metric-icon metric-sand">▦</span><span class="metric-label">Em estoque</span><strong>{{ total_disponiveis }}</strong><span class="metric-caption">prontas para ativar</span></article>
+    <article class="metric-card"><span class="metric-icon metric-lilac">◎</span><span class="metric-label">Leituras totais</span><strong>{{ total_acessos }}</strong><span class="metric-caption">acessos registrados</span></article>
+</section>
+
+<section class="section-block">
+    <div class="section-heading"><div><p class="eyebrow">ESTOQUE</p><h2>Peças disponíveis</h2></div><span class="section-count">{{ total_disponiveis }} no total</span></div>
+    <div class="stock-grid">
+        {% for tipo, config in artes.items() %}
+        <article class="stock-card">
+            <span class="stock-symbol {% if 'pix' in tipo %}symbol-mint{% elif 'instagram' in tipo %}symbol-rose{% elif 'whatsapp' in tipo %}symbol-green{% else %}symbol-blue{% endif %}">{% if 'pix' in tipo %}P{% elif 'instagram' in tipo %}I{% elif 'whatsapp' in tipo %}W{% else %}G{% endif %}</span>
+            <span class="stock-name">{{ config.nome }}</span>
+            <strong>{{ estoque[tipo] }}</strong>
+            <span class="stock-caption">disponíveis</span>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-block pieces-section">
+    <div class="section-heading"><div><p class="eyebrow">ACOMPANHAMENTO</p><h2>Suas plaquinhas</h2></div><span class="section-count">{{ qrs|length }} peças</span></div>
+    {% if qrs %}
+    <div class="table-card">
+        <div class="piece-row piece-head"><span>CÓDIGO / MODELO</span><span>STATUS</span><span>CLIENTE</span><span>ACESSOS</span><span></span></div>
+        {% for qr in qrs %}
+        <div class="piece-row">
+            <div class="piece-identity"><strong>{{ qr.codigo }}</strong><span>{{ artes[qr.tipo].nome }}</span></div>
+            <div>{% if qr.status == "disponivel" %}<span class="status-pill status-available"><i></i>Disponível</span>{% elif qr.status == "ativo" %}<span class="status-pill status-active"><i></i>Ativo</span>{% else %}<span class="status-pill status-off"><i></i>Desativado</span>{% endif %}</div>
+            <span class="piece-client">{{ qr.cliente or 'Sem cliente' }}</span>
+            <span class="piece-views">{{ qr.acessos }} <span>acessos</span></span>
+            {% if qr.status == "disponivel" %}<a class="button button-small button-light" href="{{ url_for('ativar', codigo=qr.codigo) }}">Ativar <span>→</span></a>{% else %}<a class="button button-small button-light" href="{{ url_for('editar', codigo=qr.codigo) }}">Gerenciar <span>→</span></a>{% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state"><span class="empty-icon">▦</span><h3>Seu estoque começa aqui</h3><p>Gere a primeira leva de plaquinhas para acompanhar tudo por aqui.</p><a class="button button-primary" href="{{ url_for('produzir') }}">Criar primeira produção</a></div>
+    {% endif %}
+</section>
+{% endblock %}

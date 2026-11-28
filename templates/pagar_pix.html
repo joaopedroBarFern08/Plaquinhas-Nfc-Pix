@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Pagar com Pix · {{ qr.cliente }}{% endblock %}
+{% block body_class %}pix-body{% endblock %}
+{% block content %}
+<section class="pix-layout">
+    <div class="pix-card">
+        <div class="pix-brand"><span class="pix-brand-mark">P</span><span>Pix <b>simples</b></span></div>
+        {% if not codigo_pix %}
+        <div class="pix-symbol"><span>✳</span></div>
+        <p class="eyebrow">PAGAMENTO VIA PIX</p>
+        <h1>{{ qr.cliente }}</h1>
+        <p class="pix-intro">Qual valor você gostaria de pagar?</p>
+        <form method="POST" class="pix-form">
+            <label for="valor">Valor do pagamento</label>
+            <div class="pix-value"><span>R$</span><input type="text" id="valor" name="valor" inputmode="decimal" placeholder="0,00" autocomplete="off" required autofocus></div>
+            <button type="submit" class="button button-pix button-wide">Continuar <span>→</span></button>
+        </form>
+        <div class="pix-security"><span>⌑</span><p>O pagamento é feito diretamente para <strong>{{ qr.cliente }}</strong> pelo aplicativo do seu banco.</p></div>
+        {% else %}
+        <div class="pix-symbol pix-symbol-success"><span>✓</span></div>
+        <p class="eyebrow">PIX PRONTO</p>
+        <h1>Confira e pague</h1>
+        <p class="pix-intro">Copie o código e cole no aplicativo do seu banco.</p>
+        <div class="pix-amount">R$ {{ valor }}</div>
+        <p class="pix-recipient">para <strong>{{ qr.cliente }}</strong></p>
+        <textarea id="codigoPix" class="visually-hidden" readonly>{{ codigo_pix }}</textarea>
+        <button type="button" onclick="copiarPix()" id="botaoCopiar" class="button button-pix button-wide">Copiar código Pix <span>▣</span></button>
+        <div class="pix-instruction"><span>1</span><p>Abra o app do seu banco e escolha <strong>Pix Copia e Cola</strong>.</p></div>
+        <a href="{{ url_for('pagar_pix', codigo=qr.codigo) }}" class="pix-change">← Alterar valor</a>
+        <div class="pix-security"><span>⌑</span><p>Confira o nome do recebedor no seu banco antes de confirmar.</p></div>
+        {% endif %}
+    </div>
+    <p class="pix-footer">Uma forma simples e segura de pagar.</p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+    const inputValor = document.getElementById("valor");
+    if (inputValor) {
+        inputValor.addEventListener("input", function () {
+            let valor = this.value.replace(/\D/g, "");
+            if (!valor) { this.value = ""; return; }
+            valor = (parseInt(valor, 10) / 100).toFixed(2).replace(".", ",");
+            this.value = valor.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        });
+    }
+
+    async function copiarPix() {
+        const campo = document.getElementById("codigoPix");
+        const botao = document.getElementById("botaoCopiar");
+        if (!campo || !botao) return;
+        try {
+            await navigator.clipboard.writeText(campo.value.trim());
+        } catch (erro) {
+            campo.classList.remove("visually-hidden");
+            campo.select();
+            document.execCommand("copy");
+            campo.classList.add("visually-hidden");
+        }
+        botao.innerHTML = "Código Pix copiado <span>✓</span>";
+        setTimeout(() => { botao.innerHTML = "Copiar código Pix <span>▣</span>"; }, 3000);
+    }
+</script>
+{% endblock %}
